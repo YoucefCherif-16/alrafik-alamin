@@ -1,0 +1,47 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
+@import "tailwindcss";
+@config "../tailwind.config.ts";
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply font-sans text-gray-800 bg-white; }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-secondary text-gray-800 px-6 py-3 rounded-lg font-semibold hover:bg-secondary-light transition-all duration-300 hover:-translate-y-0.5 inline-block;
+  }
+  .btn-secondary {
+    @apply border-2 border-white text-white px-6 py-3 rounded-lg font-semibold hover:bg-white hover:text-primary transition-all duration-300 inline-block;
+  }
+  .section-title { @apply text-3xl md:text-4xl font-bold text-primary text-center mb-3; }
+  .section-subtitle { @apply text-center text-gray-600 text-lg mb-12; }
+}
+
+/* anim */
+.btn-primary, .btn-secondary { position: relative; overflow: hidden; }
+.btn-primary::after, .btn-secondary::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.5) 50%, transparent 70%);
+  transform: translateX(-130%); transition: transform .8s ease;
+}
+.btn-primary:hover::after, .btn-secondary:hover::after { transform: translateX(130%); }
+.btn-primary:active, .btn-secondary:active { transform: scale(.96); }
+
+@keyframes wa-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(34,197,94,.6); }
+  70% { box-shadow: 0 0 0 18px rgba(34,197,94,0); }
+  100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); }
+}
+.wa-pulse { animation: wa-pulse 2.2s infinite; }
+
+@keyframes drawer-in { from { opacity: 0; transform: translateX(-16px); } to { opacity: 1; transform: none; } }
+.drawer-item { opacity: 0; }
+.drawer-open .drawer-item { animation: drawer-in .4s ease forwards; animation-delay: calc(var(--i, 0) * 70ms + 150ms); }
+
+@keyframes fade-up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.animate-fade-up { animation: fade-up .6s ease both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

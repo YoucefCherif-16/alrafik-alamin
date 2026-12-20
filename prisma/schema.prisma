@@ -1,0 +1,124 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Offre {
+  id         String   @id @default(cuid())
+  slug       String   @unique
+  titreAr    String
+  badge      String   @default("")
+  badgeType  String   @default("economique")
+  duree      String
+  hotels     String
+  depart     String
+  prix       Int
+  actif      Boolean  @default(true)
+  ordre      Int      @default(0)
+  inclus     Json
+  nonInclus  Json
+  programme  Json
+  departs    Depart[]
+  hotelsLies Hotel[]
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model Hotel {
+  id          String       @id @default(cuid())
+  nom         String
+  ville       String       @default("مكة المكرمة")
+  etoiles     Int          @default(0)
+  distance    String       @default("")
+  description String       @default("")
+  mapsQuery   String       @default("")
+  ordre       Int          @default(0)
+  actif       Boolean      @default(true)
+  photos      HotelPhoto[]
+  offres      Offre[]
+  createdAt   DateTime     @default(now())
+}
+
+model HotelPhoto {
+  id          String   @id @default(cuid())
+  hotelId     String
+  hotel       Hotel    @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+  contentType String
+  data        Bytes
+  createdAt   DateTime @default(now())
+}
+
+model Depart {
+  id           String        @id @default(cuid())
+  offreId      String
+  offre        Offre         @relation(fields: [offreId], references: [id], onDelete: Cascade)
+  dateDepart   DateTime
+  dateRetour   DateTime
+  placesTotal  Int
+  prix         Int?
+  villeDepart  String        @default("")
+  note         String        @default("")
+  actif        Boolean       @default(true)
+  reservations Reservation[]
+  createdAt    DateTime      @default(now())
+}
+
+model Reservation {
+  id              String     @id @default(cuid())
+  reference       String     @unique
+  token           String     @unique
+  departId        String
+  depart          Depart     @relation(fields: [departId], references: [id])
+  offreSlug       String
+  offreTitre      String
+  prixUnitaire    Int
+  total           Int
+  statut          String     @default("en_attente")
+  civilite        String
+  nom             String
+  prenom          String
+  email           String
+  telephone       String
+  typeChambre     String     @default("quadruple")
+  nombreVoyageurs Int
+  consentement    Boolean    @default(false)
+  annuleePar      String?
+  voyageurs       Voyageur[]
+  createdAt       DateTime   @default(now())
+  updatedAt       DateTime   @updatedAt
+}
+
+model Voyageur {
+  id            String      @id @default(cuid())
+  reservationId String
+  reservation   Reservation @relation(fields: [reservationId], references: [id], onDelete: Cascade)
+  nom           String
+  prenom        String
+  dateNaissance DateTime
+  nationalite   String
+  passeportEnc  String
+}
+
+model Message {
+  id        String   @id @default(cuid())
+  nom       String
+  telephone String
+  email     String   @default("")
+  contenu   String
+  lu        Boolean  @default(false)
+  reponse    String   @default("")
+  repondueAt DateTime?
+  createdAt DateTime @default(now())
+}
+
+model Admin {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  nom       String
+  createdAt DateTime @default(now())
+}
