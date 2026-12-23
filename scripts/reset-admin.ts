@@ -3,7 +3,7 @@ import bcrypt from 'bcryptjs'
 import { PrismaClient } from '@prisma/client'
 
 const prisma = new PrismaClient()
-const email = 'elrafikelamine@gmail.com'
+const email = 'elrafikelamine897@gmail.com'
 
 async function main() {
   const password = process.env.ADMIN_RESET_PASSWORD ?? ''

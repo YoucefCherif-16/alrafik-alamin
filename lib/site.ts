@@ -6,7 +6,7 @@ export const SITE = {
   whatsapp: '213793397546', // الرقم بالصيغة الدولية للجزائر (+213) بدون + وبدون 0
   tiktok: 'https://www.tiktok.com/@elrafikelamine',
   facebook: 'https://www.facebook.com/share/1NDnsngLJr/',
-  email: 'elrafikelamine@gmail.com', // أضف البريد هنا عند فتح الحساب (مثال: contact@domaine.com)
+  email: 'elrafikelamine897@gmail.com', // أضف البريد هنا عند فتح الحساب (مثال: contact@domaine.com)
   adresse: '', // أضف العنوان هنا إن أردت
   licence: '', // رقم السجل التجاري / رخصة الوكالة إن أردت إظهاره في الموقع
   url: process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000',
